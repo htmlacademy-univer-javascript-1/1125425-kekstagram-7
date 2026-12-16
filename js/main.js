@@ -2,14 +2,16 @@ import { getData } from './api.js';
 import { drawMiniatures } from './draw.js';
 import { initFilters } from './filters.js';
 import './upload-form.js';
-import './image-editor.js';
+
+const dataErrorTemplate = document.querySelector('#data-error');
 
 const showDataError = () => {
-  const template = document.querySelector('#data-error');
-  document.body.append(template.content.cloneNode(true));
+  document.body.append(dataErrorTemplate.content.cloneNode(true));
 };
 
-getData().then((photos) => {
+const showGallery = (photos) => {
   drawMiniatures(photos);
   initFilters(photos);
-}).catch(showDataError);
+};
+
+getData().then(showGallery).catch(showDataError);

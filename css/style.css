@@ -133,7 +133,7 @@ main {
 }
 
 .img-filters--inactive {
-  opacity: 0;
+  visibility: hidden;
 }
 
 .img-filters__button {
@@ -987,14 +987,6 @@ main {
 }
 
 
-/*
- * Форма для отправки комментария
- */
-
-.social__footer {
-  border-top: 1px solid #cccccc;
-}
-
 .big-picture__cancel {
   position: absolute;
   top: 0;
@@ -1002,63 +994,6 @@ main {
 
   margin-left: 10px;
 }
-
-.social__footer {
-  position: relative;
-
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-
-  padding: 15px;
-}
-
-.social__footer-commentor {
-  display: block;
-
-  margin-right: 15px;
-}
-
-.social__footer-text {
-  width: 100%;
-
-  border: none;
-}
-
-.social__footer-btn {
-  position: absolute;
-  right: 15px;
-  top: 50%;
-
-  width: 34px;
-  height: 34px;
-
-  font-size: 0;
-
-  background-image: url("../img/sprite.png");
-  background-repeat: no-repeat;
-  background-position: -5px -106px;
-
-  opacity: 0.6;
-
-  -webkit-transform: translateY(-50%);
-      -ms-transform: translateY(-50%);
-          transform: translateY(-50%);
-
-  border: none;
-}
-
-.social__footer-btn:hover,
-.social__footer-btn:focus {
-  opacity: 1;
-}
-
-.social__footer-btn:active,
-.social__footer-btn--active {
-  opacity: 1;
-  background-position: -5px -149px;
-}
-
 
 /* Подвал сайта
    ========================================================================== */
@@ -1157,28 +1092,6 @@ main {
 
 /* Экраны с сообщениями для пользователя
    ========================================================================== */
-
-.img-upload__message {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 0;
-
-  padding-top: 250px;
-
-  width: 600px;
-  height: 100%;
-
-  font-family: "Open Sans", "Arial", sans-serif;
-  text-align: center;
-  font-weight: 700;
-  font-size: 20px;
-  color: #ffe753;
-
-  background-color: #3c3614;
-  transform: translateX(-50%);
-}
-
 
 .data-error {
   position: fixed;
@@ -1293,43 +1206,6 @@ main {
 .error__button:active,
 .success__button:active {
   opacity: 0.6;
-}
-
-
-/**
- * Экран загрузки изображения
- */
-
-.img-upload__message--loading::before {
-  content: "";
-  position: absolute;
-  bottom: 40%;
-  left: 50%;
-
-  width: 300px;
-  height: 10px;
-
-  background-color: #8a7d2d;
-
-  -webkit-transform: translateX(-50%);
-      -ms-transform: translateX(-50%);
-          transform: translateX(-50%);
-}
-
-.img-upload__message--loading::after {
-  content: "";
-  position: absolute;
-  bottom: 40%;
-  left: 50%;
-
-  width: 200px;
-  height: 10px;
-
-  background-color: #ffe753;
-
-  -webkit-transform: translateX(-50%);
-      -ms-transform: translateX(-50%);
-          transform: translateX(-50%);
 }
 
 

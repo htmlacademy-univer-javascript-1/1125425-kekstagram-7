@@ -1,31 +1,31 @@
 import { openBigPicture } from './big-picture.js';
 
+const pictureTemplate = document.querySelector('#picture').content.querySelector('.picture');
+const gallery = document.querySelector('.pictures');
+
+let pictures = [];
+
+const createPicture = (photo) => {
+  const picture = pictureTemplate.cloneNode(true);
+  const image = picture.querySelector('.picture__img');
+  image.src = photo.url;
+  image.alt = photo.description;
+  picture.querySelector('.picture__likes').textContent = photo.likes;
+  picture.querySelector('.picture__comments').textContent = photo.comments.length;
+
+  const onPictureClick = (evt) => {
+    evt.preventDefault();
+    openBigPicture(photo);
+  };
+  picture.addEventListener('click', onPictureClick);
+  return picture;
+};
+
 const drawMiniatures = (photos) => {
-  const pictureTemplate = document.querySelector('#picture').content.querySelector('.picture');
-  const photosContainer = document.querySelector('.pictures');
-  const fragment = document.createDocumentFragment();
-
-  for (let i = 0; i < photos.length; i++) {
-    const currentPhoto = photos[i];
-    const photo = pictureTemplate.cloneNode(true);
-    const imgElement = photo.querySelector('.picture__img');
-    const likesElement = photo.querySelector('.picture__likes');
-    const commentsElement = photo.querySelector('.picture__comments');
-    imgElement.src = currentPhoto.url;
-    imgElement.alt = currentPhoto.description;
-    likesElement.textContent = currentPhoto.likes;
-    commentsElement.textContent = currentPhoto.comments.length;
-
-    photo.addEventListener('click', (evt) => {
-      evt.preventDefault();
-      openBigPicture(currentPhoto);
-    });
-
-    fragment.appendChild(photo);
-  }
-
-  photosContainer.querySelectorAll('.picture').forEach((photo) => photo.remove());
-  photosContainer.appendChild(fragment);
+  const nextPictures = photos.map(createPicture);
+  pictures.forEach((picture) => picture.remove());
+  gallery.append(...nextPictures);
+  pictures = nextPictures;
 };
 
 export { drawMiniatures };
